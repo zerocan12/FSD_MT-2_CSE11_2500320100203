@@ -1,23 +1,23 @@
 require('dotenv').config();
 const express = require('express');
 const cors = require('cors');
-const mongoose = require('mongoose');
+const connectDB = require('./config/db');
 const errorHandler = require('./middleware/errorhandler');
+
+const roomRoutes = require('./routes/roomRoutes');
+const customerRoutes = require('./routes/customerRoots');
+const bookingRoutes = require('./routes/bookingRoutes');
 
 const app = express();
 
-mongoose
-  .connect(process.env.MONGO_URI)
-  .then((conn) => console.log(`MongoDB connected: ${conn.connection.host}`))
-  .catch((err) => {
-    console.error(`MongoDB connection error: ${err.message}`);
-    process.exit(1);
-  });
+connectDB();
 
 app.use(cors());
 app.use(express.json());
 
-// Add routes here (e.g. /api/rooms, /api/customers, /api/bookings)
+app.use('/api/rooms', roomRoutes);
+app.use('/api/customers', customerRoutes);
+app.use('/api/bookings', bookingRoutes);
 
 app.use(errorHandler);
 
